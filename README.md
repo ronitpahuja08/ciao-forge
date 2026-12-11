@@ -1,5 +1,21 @@
 # cIAo Forge
 
+## Start here
+
+**Problem:** a coding agent needs useful repository context and reviewable edits without writing unapproved changes.
+
+**Approach:** a VS Code extension connects the editor to a TrueForge agent loop. Context selection, proposed hunks, acceptance/rejection, streaming and cancellation are visible parts of the workflow.
+
+| Explore | Where to go |
+|---|---|
+| Install and launch | [Quickstart](#quickstart-from-a-clean-clone) |
+| Inspect the implementation | [Core modules](src/core/) and [extension entry point](src/extension.ts) |
+| Understand checks | [Tests](#tests) |
+| Inspect recorded runs | [End-to-end artifacts](test-e2e/) |
+| Find supporting material | [Write-up and demo material](docs/) |
+
+**Evidence boundary:** scripted-model end-to-end checks exercise integration behaviour reproducibly. They do not establish how reliably an arbitrary live model will solve unfamiliar coding tasks. Review proposed diffs and the documented command-approval boundaries.
+
 A coding agent that lives in VS Code and runs its whole agent loop on [TrueForge](https://github.com/truefoundry/trueforge). You ask for a change; the agent finds the files itself, proposes edits, and you accept or reject **each hunk** before anything is written. Built for the TrueFoundry Forge-a-thon (Techfest 2026-27, IIT Bombay).
 
 - **Inline edit**: select code, press `Ctrl+Shift+I` (`Cmd+Shift+I`), type an instruction, review the diff in the editor.
